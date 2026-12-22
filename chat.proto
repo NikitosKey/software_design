@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package chat;
+
+option go_package = "p2pchat/pb";
+
+import "google/protobuf/timestamp.proto";
+
+message Message {
+  string sender = 1;
+  google.protobuf.Timestamp sent_at = 2;
+  string text = 3;
+}
+
+service Chat {
+  rpc Connect(stream Message) returns (stream Message);
+}
